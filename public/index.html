@@ -1,0 +1,1237 @@
+<!doctype html>
+<!-- v1.4.0 · ЗАМЕНИТЕ СОДЕРЖИМОЕ index.html ЦЕЛИКОМ ЭТИМ ФАЙЛОМ. Старый код удалить полностью. -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a08">
+<meta name="application-name" content="CIPHER-4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CIPHER-4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CIPHER-4 — Daily Code Puzzle">
+<meta property="og:description" content="Crack a four-symbol code with logic. A new daily puzzle, themed challenges and personal stats.">
+<meta property="og:image" content="/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<meta name="description" content="CIPHER-4 — daily logic code puzzle. Crack a four-symbol code, complete themed challenges and track your progress. Free to play.">
+<title>ШИФР · CIPHER-4</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%23060a08'/%3E%3Ctext%20x='32'%20y='44'%20font-family='monospace'%20font-size='36'%20fill='%233aff8c'%20text-anchor='middle'%3E%D0%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#060a08; --bg2:#0a120c; --surface:#0d1610; --line:#1c3524; --line2:#2a4a33;
+  --ink:#d9ffe8; --dim:#79b28c; --ph:#3aff8c; --cyan:#38c8ff; --amber:#ffb020;
+  --mag:#ff4fa3; --red:#ff5c39; --vio:#8f7bff;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg2)}
+body::-webkit-scrollbar{width:12px}
+body::-webkit-scrollbar-track{background:var(--bg2)}
+body::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:3px solid var(--bg2)}
+body::-webkit-scrollbar-thumb:hover{background:var(--ph)}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--mono);
+  overflow-x:hidden; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+/* ---------- ambient layers ---------- */
+.bg,.gridbg,.noise,.vig,.scan{position:fixed;inset:0;pointer-events:none}
+.bg{z-index:0;background:
+  radial-gradient(60% 50% at 18% 12%, rgba(58,255,140,.10), transparent 60%),
+  radial-gradient(50% 45% at 85% 88%, rgba(143,123,255,.09), transparent 60%),
+  radial-gradient(40% 35% at 78% 18%, rgba(56,200,255,.06), transparent 60%);
+  animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.5%,0) scale(1.04)}}
+.gridbg{z-index:0;background-image:
+  linear-gradient(rgba(58,255,140,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(58,255,140,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(80% 70% at 50% 38%,#000 25%,transparent 100%);
+  mask-image:radial-gradient(80% 70% at 50% 38%,#000 25%,transparent 100%)}
+.noise{z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='120'%20height='120'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'/%3E%3C/filter%3E%3Crect%20width='120'%20height='120'%20filter='url(%23n)'/%3E%3C/svg%3E")}
+.vig{z-index:54;background:radial-gradient(120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.scan{z-index:55;opacity:.5;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);animation:sfl 5s steps(3) infinite}
+@keyframes sfl{0%,100%{opacity:.5}50%{opacity:.42}}
+body.no-scan .scan{display:none}
+#fx{position:fixed;inset:0;z-index:90;pointer-events:none}
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:rgba(6,10,8,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  border-bottom:1px solid var(--line)}
+.logorow{display:flex;align-items:center;gap:8px}
+.logo{font-size:22px;font-weight:800;letter-spacing:6px;color:var(--ph);
+  text-shadow:0 0 14px rgba(58,255,140,.55);animation:flick 7s infinite}
+@keyframes flick{0%,91%,94%,100%{opacity:1}92%{opacity:.55}96%{opacity:.75}}
+.issue{font-size:11px;font-weight:700;letter-spacing:1px;white-space:nowrap;color:var(--amber);
+  border:1px solid color-mix(in srgb,var(--amber) 50%,var(--line));border-radius:5px;padding:2px 7px;
+  text-shadow:0 0 8px rgba(255,176,32,.35);background:rgba(255,176,32,.06)}
+.tag{font-size:10px;letter-spacing:2px;color:var(--dim);margin-top:2px;text-transform:uppercase}
+.hbtns{display:flex;gap:6px}
+.hbtn{min-width:40px;height:40px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--dim);
+  font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .15s}
+.hbtn:hover{color:var(--ph);border-color:var(--line2);box-shadow:0 0 12px rgba(58,255,140,.18)}
+.hbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hbtn.on{color:var(--ph);border-color:var(--line2)}
+.hbtn.off{color:var(--red)}
+/* ---------- layout ---------- */
+#app{position:relative;z-index:10;max-width:460px;margin:0 auto;padding:12px 14px 26px}
+#app.cam{animation:cam .38s ease}
+@keyframes cam{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-3px,1px)}}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+.tab{height:44px;min-width:0;padding:0 3px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--dim);
+  font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .15s}
+.tab.active{color:var(--ph);border-color:var(--ph);box-shadow:0 0 14px rgba(58,255,140,.22),inset 0 0 10px rgba(58,255,140,.06)}
+.status{min-height:34px;font-size:12px;line-height:1.6;color:var(--dim);letter-spacing:.5px;margin-bottom:10px}
+.status .win{color:var(--ph);font-weight:700;text-shadow:0 0 10px rgba(58,255,140,.5)}
+.status .lose{color:var(--red);font-weight:700}
+.left{color:var(--dim)}
+.left b{color:var(--ph);letter-spacing:2px;text-shadow:0 0 8px rgba(58,255,140,.4)}
+.left i{color:#2f5c40;font-style:normal;letter-spacing:2px}
+.badge{display:inline-block;padding:1px 7px;margin-left:6px;border:1px solid var(--amber);border-radius:4px;
+  color:var(--amber);font-size:10px;font-weight:700;letter-spacing:1px;vertical-align:1px}
+.secL{font-weight:700;text-shadow:0 0 8px currentColor}
+/* ---------- board ---------- */
+.board{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.tile{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;
+  background:#0a130d;color:var(--dim);font-size:clamp(20px,6.4vw,30px);font-weight:800;position:relative;
+  transition:border-color .12s}
+.tile.filled{color:var(--c);border-color:color-mix(in srgb,var(--c) 55%,var(--line));
+  background:color-mix(in srgb,var(--c) 12%,#0a130d);text-shadow:0 0 12px color-mix(in srgb,var(--c) 70%,transparent)}
+.tile.pop{animation:pop .16s ease}
+@keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+.tile.next{border-color:var(--ph);box-shadow:0 0 0 1px var(--ph),0 0 14px rgba(58,255,140,.25);animation:caret 1.1s steps(2) infinite}
+@keyframes caret{50%{box-shadow:0 0 0 1px rgba(58,255,140,.25),0 0 4px rgba(58,255,140,.1)}}
+.row.reveal .tile{animation:flip .5s both;animation-delay:calc(var(--i)*80ms)}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.row.shake{animation:shake .32s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.row.win .tile{border-color:var(--ph);box-shadow:0 0 18px rgba(58,255,140,.35);animation:winp 1s ease 2}
+@keyframes winp{50%{box-shadow:0 0 30px rgba(58,255,140,.6)}}
+.fb{min-width:80px;text-align:right;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.fb .ex{color:var(--ph);text-shadow:0 0 8px rgba(58,255,140,.5)}
+.fb .pa{color:var(--amber);text-shadow:0 0 8px rgba(255,176,32,.4)}
+.fb.pending{opacity:.25}
+.fb.show{animation:fbin .34s ease}
+@keyframes fbin{from{opacity:0;transform:translateX(6px)}to{opacity:1;transform:none}}
+.chk{margin-left:6px;font-weight:800;font-size:14px}
+.chk.ok{color:var(--ph);text-shadow:0 0 8px rgba(58,255,140,.6)}
+.chk.bad{color:var(--red);text-shadow:0 0 8px rgba(255,92,57,.6)}
+/* ---------- actions / keyboard ---------- */
+.actions{min-height:50px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.hint{font-size:11px;color:var(--dim);letter-spacing:1px}
+.btn{height:46px;padding:0 18px;background:var(--surface);border:1px solid var(--line2);border-radius:8px;
+  color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:2px;cursor:pointer;transition:all .15s}
+.btn:hover{border-color:var(--ph);color:var(--ph);box-shadow:0 0 14px rgba(58,255,140,.2)}
+.btn.primary{background:var(--ph);border-color:var(--ph);color:#04140a;text-shadow:none;
+  box-shadow:0 0 18px rgba(58,255,140,.35)}
+.btn.primary:hover{color:#04140a;filter:brightness(1.1)}
+.btn.pulse{animation:btnp 1.4s ease infinite}
+@keyframes btnp{50%{box-shadow:0 0 26px rgba(58,255,140,.55)}}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.kb{display:grid;gap:7px}
+.letters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.kactions{display:grid;grid-template-columns:1fr 2fr;gap:6px}
+.key{height:52px;border-radius:8px;border:1px solid color-mix(in srgb,var(--c,var(--ph)) 45%,var(--line));
+  background:color-mix(in srgb,var(--c,var(--ph)) 8%,#0b130e);color:var(--c,var(--ph));
+  font-family:var(--mono);font-size:19px;font-weight:800;cursor:pointer;
+  text-shadow:0 0 10px color-mix(in srgb,var(--c,var(--ph)) 60%,transparent);transition:transform .06s,filter .1s}
+.key:hover{filter:brightness(1.25)}
+.key:active,.key.pressed{transform:translateY(2px) scale(.96)}
+.key.enter{font-size:14px;letter-spacing:3px}
+.foot{margin-top:18px;text-align:center;font-size:10px;letter-spacing:2px;color:#3f6b4e;text-transform:uppercase}
+/* ---------- modals ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(3,6,4,.78);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.card{position:relative;width:min(440px,100%);max-height:86vh;overflow-y:auto;padding:20px 18px;
+  background:linear-gradient(180deg,#0e1811,#0a120c);border:1px solid var(--line2);border-radius:12px;
+  box-shadow:0 0 0 1px rgba(58,255,140,.08),0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(58,255,140,.07);
+  animation:cardin .22s ease;scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg2)}
+@keyframes cardin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.card::-webkit-scrollbar{width:10px}
+.card::-webkit-scrollbar-track{background:var(--bg2);border-radius:8px}
+.card::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:2px solid var(--bg2)}
+.card::-webkit-scrollbar-thumb:hover{background:var(--ph)}
+.card h2{font-size:15px;letter-spacing:4px;color:var(--ph);text-shadow:0 0 10px rgba(58,255,140,.4);margin-bottom:14px;padding-right:34px}
+.card h2.warn{color:var(--red);text-shadow:0 0 10px rgba(255,92,57,.4)}
+.mclose{position:absolute;top:12px;right:12px;width:34px;height:34px;background:none;border:1px solid var(--line);
+  border-radius:7px;color:var(--dim);font-size:15px;cursor:pointer;font-family:var(--mono)}
+.mclose:hover{color:var(--red);border-color:var(--red)}
+.rules{list-style:none;display:grid;gap:9px;font-size:12.5px;line-height:1.55;color:var(--ink)}
+.rules li{padding-left:20px;position:relative}
+.rules li::before{content:"▸";position:absolute;left:2px;color:var(--ph)}
+.exblock{margin-top:14px;padding:12px;border:1px dashed var(--line2);border-radius:9px;background:rgba(58,255,140,.03)}
+.exblock .exlabel{font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.exrow{display:grid;grid-template-columns:1fr 64px;gap:8px;align-items:center;margin-bottom:6px}
+.extiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.extile{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;
+  font-weight:800;font-size:17px;background:#0a130d;color:var(--c,var(--dim));
+  border-color:color-mix(in srgb,var(--c,var(--line)) 50%,var(--line));text-shadow:0 0 9px color-mix(in srgb,var(--c,transparent) 60%,transparent)}
+.extile.ghost{opacity:.55}
+.exwhy{margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--dim)}
+.legend{display:flex;gap:16px;font-size:11.5px;color:var(--dim);margin-top:8px}
+.legend b{font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+.num{padding:10px 4px;text-align:center;border:1px solid var(--line);border-radius:8px;background:rgba(58,255,140,.03)}
+.num b{display:block;font-size:22px;color:var(--ph);text-shadow:0 0 10px rgba(58,255,140,.4)}
+.num span{font-size:9.5px;letter-spacing:1px;color:var(--dim);text-transform:uppercase}
+.histlabel{font-size:10px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.hist{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:112px;margin-bottom:16px}
+.hcol{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.hbar{width:100%;min-height:5px;border-radius:4px 4px 0 0;background:var(--c);
+  box-shadow:0 0 12px color-mix(in srgb,var(--c) 45%,transparent);transition:height .4s ease}
+.hval{font-size:12px;color:var(--ink)}
+.hidx{font-size:11px;color:var(--dim)}
+#achievementList li,#leaderboard li{padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:rgba(58,255,140,.025);font-size:11px}
+#achievementList li.locked{opacity:.42}
+#leaderboard li{display:flex;justify-content:space-between;gap:8px}
+#leaderboard b{color:var(--ph)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.setrow label{color:var(--ink);line-height:1.4;cursor:pointer}
+select{background:var(--surface);color:var(--ph);border:1px solid var(--line2);border-radius:7px;
+  font-family:var(--mono);font-size:12px;padding:7px 9px;cursor:pointer}
+.sw{position:relative;width:46px;height:24px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);transition:all .18s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dim);transition:all .18s}
+.sw input:checked+i{border-color:var(--ph);background:rgba(58,255,140,.12);box-shadow:0 0 10px rgba(58,255,140,.25)}
+.sw input:checked+i::after{left:25px;background:var(--ph);box-shadow:0 0 8px rgba(58,255,140,.6)}
+.setbtns{display:grid;gap:8px;margin-top:14px}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger:hover{box-shadow:0 0 14px rgba(255,92,57,.25);color:var(--red);border-color:var(--red)}
+.btn.danger.solid{background:var(--red);border-color:var(--red);color:#180503}
+.btn.danger.solid:hover{color:#180503;filter:brightness(1.1)}
+.warnbody{font-size:12.5px;line-height:1.6;color:var(--ink);margin-bottom:16px}
+.warnkeys{margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(255,92,57,.05);
+  font-size:11px;color:var(--amber);letter-spacing:.5px}
+.confirmbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ver{margin-top:12px;font-size:10px;letter-spacing:2px;color:#3f6b4e;text-align:center}
+/* ---------- toast / tests ---------- */
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,12px);z-index:130;max-width:88vw;
+  padding:10px 16px;background:#0e1811;border:1px solid var(--line2);border-radius:8px;color:var(--ink);
+  font-size:12px;letter-spacing:.5px;opacity:0;pointer-events:none;transition:all .22s;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#tests{position:relative;z-index:70;background:#071009;border-bottom:1px solid var(--line2);padding:8px 14px;font-size:12px}
+#tests .thead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tests .tsum{font-weight:800;letter-spacing:1px;font-size:12px}
+#tests .tsum.ok{color:var(--ph);text-shadow:0 0 8px rgba(58,255,140,.5)}
+#tests .tsum.bad{color:var(--red)}
+#tDetails{margin-top:8px;max-height:44vh;overflow-y:auto;padding-right:6px;
+  scrollbar-width:thin;scrollbar-color:var(--line2) var(--bg2)}
+#tDetails::-webkit-scrollbar{width:10px}
+#tDetails::-webkit-scrollbar-track{background:var(--bg2);border-radius:8px}
+#tDetails::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px;border:2px solid var(--bg2)}
+#tDetails::-webkit-scrollbar-thumb:hover{background:var(--ph)}
+#tests .trow{display:flex;justify-content:space-between;gap:10px;padding:2px 0;color:var(--dim)}
+#tests .pass{color:var(--ph);font-weight:700}
+#tests .fail{color:var(--red);font-weight:800}
+#tests .tfoot{margin-top:6px;color:#3f6b4e;font-size:10px;letter-spacing:1px}
+#acc,#acc3,#acc4{margin-top:10px;border-top:1px dashed var(--line2);padding-top:8px}
+#acc .asum,#acc3 .asum,#acc4 .asum{font-weight:800;letter-spacing:1px;margin-bottom:4px}
+#acc .asum.ok,#acc3 .asum.ok,#acc4 .asum.ok{color:var(--cyan);text-shadow:0 0 8px rgba(56,200,255,.5)}
+#acc .asum.bad,#acc3 .asum.bad,#acc4 .asum.bad{color:var(--red)}
+#acc .anote,#acc3 .anote,#acc4 .anote{margin-top:6px;color:var(--amber);font-size:11px;line-height:1.5}
+#tToggle,#tClose{background:none;border:1px solid var(--line);border-radius:6px;color:var(--dim);font-family:var(--mono);font-size:10px;padding:5px 9px;cursor:pointer}
+#tToggle:hover,#tClose:hover{color:var(--ph);border-color:var(--line2)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ph);outline-offset:2px}
+@media (max-width:380px){.logo{font-size:18px;letter-spacing:4px}.tag{font-size:9px}.hbtn{min-width:36px;height:36px}.issue{font-size:10px;padding:2px 5px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"CIPHER-4","description":"A daily four-symbol logic code puzzle with themed challenges and personal statistics.","genre":["Puzzle","Logic"],"gamePlatform":["Web browser","Android","iOS"],"applicationCategory":"GameApplication","operatingSystem":"Any modern browser"}
+</script>
+</head>
+<body>
+<div class="bg"></div><div class="gridbg"></div><div class="noise"></div><div class="vig"></div><div class="scan"></div>
+<canvas id="fx"></canvas>
+<div id="tests" hidden></div>
+
+<header>
+  <div class="brand">
+    <div class="logorow"><div class="logo">ШИФР</div><span class="issue" id="hdrIssue"></span></div>
+    <div class="tag" data-i18n="tag"></div>
+  </div>
+  <div class="hbtns">
+    <button id="sndBtn" class="hbtn on" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-waves" d="M16 9c1.4 1.6 1.4 4.4 0 6M18.5 6.5c2.8 3 2.8 8 0 11"/><path class="snd-mute" d="M16 9l5 6M21 9l-5 6" style="display:none"/></svg>
+      <span id="sndState"></span>
+    </button>
+    <button id="installBtn" class="hbtn" type="button" data-i18n="install" aria-label="Install game">⇩</button>
+    <button id="inviteBtn" class="hbtn" type="button" data-i18n="invite" aria-label="Invite a friend">↗</button>
+    <button id="statsBtn" class="hbtn" type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></button>
+    <button id="helpBtn" class="hbtn" type="button"><svg viewBox="0 0 24 24"><path d="M9 9.5a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.3-1.6 2.5"/><circle cx="12" cy="18" r=".6" fill="currentColor"/><circle cx="12" cy="12" r="9.2"/></svg></button>
+    <button id="setBtn" class="hbtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+  </div>
+</header>
+
+<main id="app">
+  <div class="tabs" style="grid-template-columns:repeat(3,1fr)">
+    <button id="tabDaily" class="tab active" type="button"></button>
+    <button id="tabChallenge" class="tab" type="button"></button>
+    <button id="tabTrain" class="tab" type="button"></button>
+  </div>
+  <div id="status" class="status" aria-live="polite"></div>
+  <section id="board" class="board"></section>
+  <div id="actions" class="actions"></div>
+  <div id="kb" class="kb">
+    <div class="letters" id="letters"></div>
+    <div class="kactions">
+      <button class="key" data-k="BACK" id="backKey" type="button">⌫</button>
+      <button class="key enter" data-k="ENTER" id="enterKey" type="button"></button>
+    </div>
+  </div>
+  <footer class="foot"><span data-i18n="footer"></span> · v1.5.0</footer>
+</main>
+
+<section id="seoContent" aria-label="About CIPHER-4" style="position:relative;z-index:10;max-width:720px;margin:28px auto 50px;padding:0 18px;color:var(--dim);font:14px/1.65 system-ui,sans-serif">
+  <h1 id="seoTitle" style="color:var(--ink);font-size:clamp(22px,4vw,30px);margin-bottom:10px">CIPHER-4 — Daily Logic Code Puzzle</h1>
+  <p id="seoIntro">Crack a secret code made of four symbols. Use logical feedback, plan each guess and solve the daily puzzle shared by all players.</p>
+  <h2 id="seoHowTitle" style="color:var(--ink);font-size:18px;margin:18px 0 6px">How to play</h2>
+  <p id="seoHow">Enter four symbols from A to F. Exact matches show the right symbol in the right position; partial matches show symbols that belong in the code but are in another position.</p>
+  <h2 id="seoFeaturesTitle" style="color:var(--ink);font-size:18px;margin:18px 0 6px">Daily puzzle, challenges and stats</h2>
+  <p id="seoFeatures">Play the daily code, try themed challenges, practise at different difficulty levels, unlock achievements and review your personal statistics. The game can be installed as a Progressive Web App when hosted over HTTPS.</p>
+  <p id="seoPrivacy" style="margin-top:12px">Personal progress is stored on this device. Optional anonymous usage analytics are sent only after consent.</p>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="mHelp" hidden>
+  <div class="scrim"></div>
+  <div class="card">
+    <h2 data-i18n="helpTitle"></h2>
+    <button class="mclose" type="button" data-close>✕</button>
+    <ol class="rules" id="rules"></ol>
+    <div class="exblock">
+      <div class="exlabel" data-i18n="example"></div>
+      <div id="example"></div>
+      <div class="exwhy" data-i18n="exampleWhy"></div>
+      <div class="legend"><span><b style="color:var(--ph)">●</b> <span data-i18n="exactL"></span></span><span><b style="color:var(--amber)">○</b> <span data-i18n="partialL"></span></span></div>
+    </div>
+    <button class="btn primary" id="helpPlay" type="button" style="width:100%;margin-top:14px" data-i18n="playBtn"></button>
+  </div>
+</div>
+
+<div class="modal" id="mStats" hidden>
+  <div class="scrim"></div>
+  <div class="card">
+    <h2 data-i18n="statsTitle"></h2>
+    <button class="mclose" type="button" data-close>✕</button>
+    <div class="nums">
+      <div class="num"><b id="stPlayed">0</b><span data-i18n="played"></span></div>
+      <div class="num"><b id="stWin">0</b><span data-i18n="winRate"></span></div>
+      <div class="num"><b id="stStreak">0</b><span data-i18n="streak"></span></div>
+      <div class="num"><b id="stMax">0</b><span data-i18n="maxStreak"></span></div>
+    </div>
+    <div class="histlabel" data-i18n="dist"></div>
+    <div class="hist" id="hist"></div>
+    <div class="nums" style="grid-template-columns:repeat(2,1fr)">
+      <div class="num"><b id="stPoints">0</b><span data-i18n="points"></span></div>
+      <div class="num"><b id="stTraining">0</b><span data-i18n="trainingWins"></span></div>
+      <div class="num"><b id="stTrainingPlayed">0</b><span data-i18n="trainingPlayed"></span></div>
+      <div class="num"><b id="stChallenge">0</b><span data-i18n="challengeWinsStat"></span></div>
+      <div class="num"><b id="stChallengePlayed">0</b><span data-i18n="challengePlayed"></span></div>
+      <div class="num"><b id="stTotalPlayed">0</b><span data-i18n="totalPlayed"></span></div>
+      <div class="num"><b id="stOverallRate">0%</b><span data-i18n="overallRate"></span></div>
+    </div>
+    <div class="histlabel" data-i18n="achievements"></div><div id="achievementList" class="rules" style="margin-bottom:14px"></div>
+    <div class="histlabel" data-i18n="rating"></div><div id="leaderboard" class="rules" style="margin-bottom:14px"></div>
+    <button class="btn primary" id="stShare" type="button" style="width:100%" data-i18n="share"></button>
+  </div>
+</div>
+
+<div class="modal" id="mSettings" hidden>
+  <div class="scrim"></div>
+  <div class="card">
+    <h2 data-i18n="settingsTitle"></h2>
+    <button class="mclose" type="button" data-close>✕</button>
+    <div class="setrow"><label for="setLang" data-i18n="lang"></label>
+      <select id="setLang"><option value="uk">Українська</option><option value="en">English</option></select></div>
+    <div class="setrow"><label for="setDifficulty" data-i18n="difficulty"></label><select id="setDifficulty"><option value="easy" data-i18n="easy"></option><option value="normal" data-i18n="normal"></option><option value="hardcore" data-i18n="hardcore"></option></select></div>
+    <div class="setrow"><label for="setSound" data-i18n="soundSet"></label><span class="sw"><input type="checkbox" id="setSound"><i></i></span></div>
+    <div class="setrow"><label for="setHaptics" data-i18n="haptics"></label><span class="sw"><input type="checkbox" id="setHaptics"><i></i></span></div>
+    <div class="setrow"><label for="setScan" data-i18n="scan"></label><span class="sw"><input type="checkbox" id="setScan"><i></i></span></div>
+    <div class="setrow"><label for="setAnalytics" data-i18n="analyticsConsent"></label><span class="sw"><input type="checkbox" id="setAnalytics"><i></i></span></div>
+    <div class="setbtns">
+      <button class="btn" id="selfTest" type="button" data-i18n="selfTest"></button>
+      <button class="btn" id="accBtn" type="button" data-i18n="acc"></button>
+      <button class="btn" id="demoBtn" type="button" data-i18n="demo"></button>
+      <button class="btn danger" id="resetBtn" type="button" data-i18n="reset"></button>
+    </div>
+    <div class="ver"><span data-i18n="version"></span> 1.5.0 · CIPHER-4</div>
+  </div>
+</div>
+
+<div class="modal" id="mConfirm" hidden>
+  <div class="scrim"></div>
+  <div class="card">
+    <h2 class="warn" data-i18n="resetQ"></h2>
+    <button class="mclose" type="button" data-close>✕</button>
+    <div class="warnbody"><span data-i18n="resetWarn"></span>
+      <div class="warnkeys">cipher.stats · cipher.profile · cipher.state.* · cipher.challenge.* · cipher.settings · cipher.seen</div>
+    </div>
+    <div class="confirmbtns">
+      <button class="btn" id="confirmNo" type="button" data-i18n="cancel"></button>
+      <button class="btn danger solid" id="confirmYes" type="button" data-i18n="resetConfirm"></button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:20px;color:#ff5c39">JavaScript is required / Потрібен JavaScript.</p></noscript>
+
+<script>
+"use strict";
+/* ================= constants & params ================= */
+const LET = "ABCDEF";
+const SYM = {A:"#3aff8c",B:"#38c8ff",C:"#ffb020",D:"#ff4fa3",E:"#ff5c39",F:"#8f7bff"};
+const EPOCH = Date.UTC(2026,11,1); // 2026-12-01 -> issue #1
+const Q = new URLSearchParams(location.search);
+const TEST = Q.get("test") === "1";
+const DEBUG = /^[A-F]{4}$/.test((Q.get("debug")||"").toUpperCase()) ? Q.get("debug").toUpperCase() : null;
+const DATEO = (()=>{const v=Q.get("date")||"";if(!/^\d{8}$/.test(v))return null;
+  const m=+v.slice(4,6),d=+v.slice(6,8);return (m>=1&&m<=12&&d>=1&&d<=31)?v:null})();
+let dateOverride = DATEO;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s=>document.querySelector(s);
+
+/* ================= pure logic ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296}}
+function codeFromSeed(seed){const r=mulberry32(seed);let s="";for(let i=0;i<4;i++)s+=LET[Math.floor(r()*6)];return s}
+function feedback(secret,guess){
+  let exact=0;const cs={},cg={};
+  for(let i=0;i<4;i++){if(secret[i]===guess[i])exact++;cs[secret[i]]=(cs[secret[i]]||0)+1;cg[guess[i]]=(cg[guess[i]]||0)+1}
+  let partial=0;for(const c of LET)partial+=Math.min(cs[c]||0,cg[c]||0);
+  return {exact, partial:partial-exact};
+}
+const fbTxt=f=>`${f.exact}●${f.partial}○`;
+// Enumerate the complete secret space once. The hard-mode oracle is deliberately
+// independent from the submitted-guess scoring path: a guess is legal only when
+// it remains one of the secrets compatible with every earlier clue.
+const ALL_CODES=(()=>{const a=[];for(const x of LET)for(const y of LET)for(const z of LET)for(const w of LET)a.push(x+y+z+w);return a})();
+function validGuess(g){return typeof g==="string"&&/^[A-F]{4}$/.test(g)}
+function validFeedbackRow(row){return !!row&&validGuess(row.g)&&Number.isInteger(row.ex)&&Number.isInteger(row.pa)&&row.ex>=0&&row.pa>=0&&row.ex<=4&&row.pa<=4&&row.ex+row.pa<=4}
+function consistency(history,guess){
+  if(!validGuess(guess)||!Array.isArray(history))return{ok:false,hint:0,possible:0};
+  let possible=ALL_CODES;
+  for(let i=0;i<history.length;i++){
+    const row=history[i];
+    if(!validFeedbackRow(row))return{ok:false,hint:i+1,possible:0};
+    possible=possible.filter(secret=>{const f=feedback(secret,row.g);return f.exact===row.ex&&f.partial===row.pa});
+    if(possible.length===0)return{ok:false,hint:i+1,possible:0};
+  }
+  const ok=possible.includes(guess);
+  if(ok)return{ok:true,hint:0,possible:possible.length};
+  // Identify the earliest clue that makes this proposed code impossible.
+  for(let i=0;i<history.length;i++){
+    const f=feedback(guess,history[i].g);
+    if(f.exact!==history[i].ex||f.partial!==history[i].pa)return{ok:false,hint:i+1,possible:possible.length};
+  }
+  return{ok:false,hint:history.length||0,possible:possible.length};
+}
+function isoAddDays(iso,n){return new Date(new Date(iso+"T00:00:00Z").getTime()+n*86400000).toISOString().slice(0,10)}
+// Current streak means consecutive DAILY WINS, not consecutive days played.
+function updateStreak(lastISO,todayISO,streak,won=true){
+  if(!won)return 0;
+  if(!lastISO)return 1;
+  if(lastISO===todayISO)return streak;
+  return lastISO===isoAddDays(todayISO,-1)?streak+1:1;
+}
+function shareRows(gs){return gs.map(g=>"🟩".repeat(g.ex)+"🟨".repeat(g.pa)+"⬛".repeat(4-g.ex-g.pa))}
+function issueFor(ms){return Math.round((ms-EPOCH)/86400000)+1}
+function canInput(g){return !!g&&g.status==="playing"}
+function emptyStats(){return {played:0,wins:0,dist:[0,0,0,0,0,0],streak:0,maxStreak:0,lastDate:null,streakVersion:2}}
+function applyResult(s,won,guessCount,todayISO){
+  const n={played:s.played+1,wins:s.wins+(won?1:0),dist:s.dist.slice(),
+           streak:0,maxStreak:Number.isInteger(s.maxStreak)?s.maxStreak:0,lastDate:todayISO,streakVersion:2};
+  if(won&&guessCount>=1&&guessCount<=6)n.dist[guessCount-1]++;
+  n.streak=updateStreak(s.lastDate,todayISO,s.streak,won);
+  n.maxStreak=Math.max(n.maxStreak,n.streak);
+  return n;
+}
+function recordDailyResultIfNeeded(s,won,guessCount,todayISO){
+  // The daily puzzle is unique per UTC date. This makes completion idempotent
+  // across reloads and protects against a close/reload during the result animation.
+  return s.lastDate===todayISO?s:applyResult(s,won,guessCount,todayISO);
+}
+function buildShareTextFor(g,issue,url,lang){
+  const S=STRINGS[lang]||STRINGS.uk;
+  const won=g.status==="won";
+  const head=`${S.shareTitle} #${issue} · ${won?g.guesses.length:"X"}/${g.max}`;
+  return [head,...shareRows(g.guesses),url].join("\n");
+}
+const resetKeys=keys=>keys.filter(k=>k.startsWith("cipher."));
+const shouldShowHelp=seen=>!seen;
+const fmtTpl=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o&&o[k]!==undefined?o[k]:m);
+
+/* ================= storage ================= */
+const mem={};
+function createStore(storage,fallback={}){
+  return {
+    get(k){try{const v=storage.getItem(k);return v?JSON.parse(v):(fallback[k]??null)}catch(e){return fallback[k]??null}},
+    set(k,v){try{storage.setItem(k,JSON.stringify(v));fallback[k]=v;return true}catch(e){fallback[k]=v;return false}}
+  };
+}
+const store=createStore(localStorage,mem);
+const settings=Object.assign({lang:"uk",sound:true,hard:false,difficulty:"normal",scan:true,haptics:true},store.get("cipher.settings")||{});
+if(!["easy","normal","hardcore"].includes(settings.difficulty))settings.difficulty=settings.hard?"hardcore":"normal";
+settings.hard=settings.difficulty==="hardcore";
+if(!["uk","en"].includes(settings.lang))settings.lang="uk";
+function normalizeStats(raw){
+  const legacy=!raw||raw.streakVersion!==2;
+  const s=Object.assign(emptyStats(),raw||{});
+  if(!Array.isArray(s.dist)||s.dist.length!==6||s.dist.some(n=>!Number.isInteger(n)||n<0))s.dist=[0,0,0,0,0,0];
+  // Previous releases counted days played, not consecutive wins. Do not mislabel
+  // those historical values as a win streak after this semantic change.
+  if(legacy){s.streak=0;s.maxStreak=0;s.streakVersion=2;}
+  return s;
+}
+const stats=normalizeStats(store.get("cipher.stats")||{});
+const saveSettings=()=>store.set("cipher.settings",settings);
+const saveStats=()=>store.set("cipher.stats",stats);
+function emptyProfile(){return {totalPoints:0,totalPlayed:0,totalWins:0,trainingPlayed:0,trainingWins:0,challengePlayed:0,challengeWins:0,results:[],unlocked:[],bestScore:0}}
+function normalizeProfile(raw){const p=Object.assign(emptyProfile(),raw||{});for(const k of ["totalPoints","totalPlayed","totalWins","trainingPlayed","trainingWins","challengePlayed","challengeWins","bestScore"])if(!Number.isFinite(p[k])||p[k]<0)p[k]=0;if(!Array.isArray(p.results))p.results=[];if(!Array.isArray(p.unlocked))p.unlocked=[];p.results=p.results.filter(x=>x&&typeof x.id==="string"&&Number.isFinite(x.score)).slice(-100);return p}
+const profile=normalizeProfile(store.get("cipher.profile"));
+const saveProfile=()=>store.set("cipher.profile",profile);
+const ACHIEVEMENTS=[
+ {id:"first_win",title:{uk:"Перший злам",en:"First Break"},desc:{uk:"Перша перемога у щоденному шифрі",en:"First daily win"},test:p=>stats.wins>=1,bonus:50},
+ {id:"five_wins",title:{uk:"Стабільний канал",en:"Stable Channel"},desc:{uk:"5 щоденних перемог",en:"5 daily wins"},test:p=>stats.wins>=5,bonus:100},
+ {id:"one_shot",title:{uk:"Ідеальний перехват",en:"Perfect Intercept"},desc:{uk:"Розгадати код з першої спроби",en:"Solve a code on the first guess"},test:p=>stats.dist[0]>=1,bonus:100},
+ {id:"streak3",title:{uk:"Три дні поспіль",en:"Three-Day Streak"},desc:{uk:"Серія з трьох щоденних перемог",en:"Three consecutive daily wins"},test:p=>stats.maxStreak>=3,bonus:150},
+ {id:"ten_games",title:{uk:"Дослідник кодів",en:"Code Explorer"},desc:{uk:"Завершити 10 щоденних партій",en:"Complete 10 daily games"},test:p=>stats.played>=10,bonus:100},
+ {id:"challenge",title:{uk:"Сигнал очищено",en:"Signal Cleared"},desc:{uk:"Пройти тематичне випробування",en:"Complete a themed challenge"},test:p=>p.challengeWins>=1,bonus:100}
+];
+function unlockAchievements(){for(const a of ACHIEVEMENTS)if(!profile.unlocked.includes(a.id)&&a.test(profile)){profile.unlocked.push(a.id);profile.totalPoints+=a.bonus}saveProfile()}
+function scoreForResult(g,kind){if(g.status!=="won")return 5;const left=Math.max(0,g.max-g.guesses.length);const base=kind==="challenge"?150:kind==="daily"?100:80;const level=kind==="training"?(g.difficulty==="hardcore"?1.5:g.difficulty==="easy"?0.8:1):1;return Math.round((base+left*20)*level)}
+function recordProfileResult(g,kind,id){if(profile.results.some(r=>r.id===id))return;trackEvent("game_complete",{mode:kind,result:g.status,guesses:g.guesses.length});const score=scoreForResult(g,kind);profile.totalPoints+=score;profile.bestScore=Math.max(profile.bestScore,score);profile.results.push({id,kind,score,won:g.status==="won",guesses:g.guesses.length,date:diso(effNow()),difficulty:g.difficulty||"normal"});profile.results.sort((a,b)=>b.score-a.score||a.date.localeCompare(b.date));profile.results=profile.results.slice(0,100);profile.totalPlayed++;if(g.status==="won")profile.totalWins++;if(kind==="training"){profile.trainingPlayed++;if(g.status==="won")profile.trainingWins++}if(kind==="challenge"){profile.challengePlayed++;if(g.status==="won")profile.challengeWins++}unlockAchievements();saveProfile()}
+
+
+/* ================= i18n: every interface string lives here ================= */
+const STRINGS={
+uk:{
+docTitle:"ШИФР · CIPHER-4 — щоденний код",install:"ВСТАНОВИТИ",invite:"ЗАПРОСИТИ",analyticsConsent:"Дозволити анонімну аналітику",installHelp:"Щоб встановити гру: відкрийте меню браузера та виберіть «Додати на головний екран».",inviteText:"Спробуй CIPHER-4 — щоденну логічну головоломку. Зламай код із чотирьох символів!",
+tag:"радіоперехват · щоденний код",daily:"ДЕНЬ",training:"ТРЕНУВАННЯ",enter:"ВВІД",newCode:"НОВИЙ КОД",
+share:"ПОДІЛИТИСЬ",sound:"ЗВУК",on:"УВІМ",off:"ВИМК",statusDaily:"Шифр дня",statusTrain:"Тренування",
+typeHint:"Введіть 4 символи та натисніть ВВІД",notFull:"Потрібно 4 символи",conflict:"Суперечить підказці №",
+win:"КОД ЗЛАМАНО",lose:"ПЕРЕХОПЛЕНО НЕВДАЛО",secretWas:"Код був",nextIn:"Новий шифр через",left:"Лишилось спроб",
+testDate:"ТЕСТОВА ДАТА",debug:"ВІДЛАДКА",copied:"Скопійовано в буфер",copyFail:"Не вдалося скопіювати",
+newDaily:"Новий шифр дня відкрито",helpTitle:"ЯК ГРАТИ",settingsTitle:"НАЛАШТУВАННЯ",statsTitle:"СТАТИСТИКА",challenge:"ВИПРОБУВАННЯ",difficulty:"Складність тренування",easy:"Легкий · 8 спроб",normal:"Звичайний · 6 спроб",hardcore:"Хардкор · 5 спроб",points:"Бали рейтингу",trainingWins:"Перемоги в тренуванні",trainingPlayed:"Тренувальних партій",challengeWinsStat:"Випробувань пройдено",challengePlayed:"Випробувань зіграно",totalPlayed:"Усього партій",overallRate:"Загальний % перемог",achievements:"Досягнення",rating:"Мій рейтинг · ТОП-10",challengeTitle:"Тематичне випробування",challengeRule:"Сигнал без повторів: усі 4 символи мають бути різними.",challengeRulePair:"Ехо-сигнал: один символ повторюється двічі, два інші — різні.",challengeRuleTwoPairs:"Подвійне відлуння: два різні символи повторюються по два рази.",challengeThemeUnique:"ЧИСТИЙ СИГНАЛ",challengeThemePair:"ЕХО-СИГНАЛ",challengeThemeTwoPairs:"ПОДВІЙНЕ ВІДЛУННЯ",challengeDone:"Випробування вже завершено сьогодні.",challengeWin:"Випробування пройдено",challengeLose:"Випробування не пройдено",noScores:"Поки немає результатів",
+playBtn:"ДО ЕФІРУ",boardLabel:"Ігрове поле",backLabel:"Стерти символ",
+exactL:"на місці",partialL:"є в коді, не на місці",example:"Приклад",codeL:"секрет",guessL:"спроба",
+exampleWhy:"Одна A стоїть на своєму місці — це 1●. Ще одна A та один B у коді є, але стоять не там — це 2○. Разом збіглися 3 символи з 4.",
+expected:"очікувалось",details:"деталі",allGreen:"ALL GREEN",selfTestTitle:"САМОПЕРЕВІРКА",
+played:"Зіграно",winRate:"Перемог %",streak:"Серія",maxStreak:"Рекорд",dist:"Розподіл спроб",
+lang:"Мова",hard:"Хардкор · 5 спроб, лише несуперечливі ходи",scan:"CRT-розгортка",soundSet:"Звук",haptics:"Вібро-відгук",
+reset:"Скинути прогрес",resetQ:"СКИНУТИ ПРОГРЕС?",
+resetWarn:"Буде видалено статистику, серію, партію дня та налаштування. Дія незворотна. Видаляються лише ключі цієї гри:",
+cancel:"СКАСУВАТИ",resetConfirm:"СКИНУТИ",
+selfTest:"САМОПЕРЕВІРКА · 30 тестів",acc:"ПЕРЕВІРКА КРОКІВ 2–4 · 15 пунктів",demo:"ДЕМО-ПЕРЕВІРКА (ABCA)",
+accTitle:"ACCEPTANCE · КРОК 2",acc3Title:"ACCEPTANCE · КРОК 3",acc4Title:"ACCEPTANCE · КРОК 4",
+accNote1:"Стан дня зберігається: перед повторним ручним прогоном — ⚙ → Скинути прогрес. Партії через ?date зараховуються в статистику.",
+acc3Note:"Крок 3 перевіряється на ізольованій копії статистики — ваш реальний прогрес не змінюється.",
+acc4Note:"Крок 4 перевіряє повноту перекладів, приклад у «Як грати» та безпечне скидання — без запису у сховище.",
+accToday:"Сьогодні UTC",
+demoStart:"ДЕМО: секрет зафіксовано ABCA",demoPass:"ДЕМО PASS: 4/4 контрольних значень збіглися",
+demoFail:"ДЕМО FAIL: значення не збіглися",demoBadge:"ДЕМО: ABCA",
+version:"версія",shareTitle:"ШИФР",footer:"офлайн · без трекерів · один файл",
+a2r1:"?date=20261206 → #{i} · код {c} · перемога з 1-ї",
+a2r2:"?date=20261207 → #{i} · код {c} · AABB→{f} · стан відновлюється",
+a2r3:"після завершення ввід заблоковано, відлік тікає",
+a2r4:"самотест зелений, 5 векторів коду дня",
+a2r5:"без параметрів = сьогодні UTC (#{i})",
+a3r1:"01→02 поспіль: серія {s}, рекорд {m}",
+a3r2:"поразка скидає серію перемог: поточна {s}, рекорд {m}",
+a3r3:"перемога з 1-ї: «ШИФР #6 · 1/6» + 🟩🟩🟩🟩 + посилання без ?date",
+a3r4:"поразка → «X/6», 6 рядків, секрет не розкрито",
+a3r5:"гістограма 3→{a}, 4→{b}; перемог {r}%",
+a4r1:"STRINGS: {n} ключів, uk = en, порожніх немає",
+a4r2:"шеринг перекладено: «CIPHER #6 · 1/6» / «ШИФР #6 · 1/6» / «X/6»",
+a4r3:"тости й підказки перекладено (uk ≠ en)",
+a4r4:"«Як грати»: 5 правил + приклад ABCA/AABB = 1●2○ + пояснення",
+a4r5:"скидання чіпає лише cipher.* (3 з 5); перший запуск за прапорцем",
+rules:["Система загадала код із 4 символів A–F. Символи можуть повторюватися.",
+"Маєте 6 спроб (5 у хардкорі). Введіть 4 символи та натисніть ВВІД.",
+"Після спроби: n● — скільки символів на своїх місцях; m○ — скільки є в коді, але не на своєму місці.",
+"Код дня однаковий для всіх і оновлюється опівночі UTC. Тренування — безліч випадкових кодів.",
+"Поділіться результатом: сітка емодзі не розкриває секрет."]},
+en:{
+docTitle:"CIPHER-4 · daily code puzzle",install:"INSTALL",invite:"INVITE",analyticsConsent:"Allow anonymous analytics",installHelp:"To install: open your browser menu and choose “Add to Home Screen”.",inviteText:"Try CIPHER-4 — a daily logic puzzle. Crack the four-symbol code!",
+tag:"radio intercept · daily code",daily:"DAILY",training:"TRAINING",enter:"ENTER",newCode:"NEW CODE",
+share:"SHARE",sound:"SOUND",on:"ON",off:"OFF",statusDaily:"Daily cipher",statusTrain:"Training",
+typeHint:"Type 4 symbols and press ENTER",notFull:"Need 4 symbols",conflict:"Contradicts hint #",
+win:"CODE BROKEN",lose:"INTERCEPT FAILED",secretWas:"The code was",nextIn:"Next cipher in",left:"Guesses left",
+testDate:"TEST DATE",debug:"DEBUG",copied:"Copied to clipboard",copyFail:"Copy failed",
+newDaily:"New daily cipher is live",helpTitle:"HOW TO PLAY",settingsTitle:"SETTINGS",statsTitle:"STATISTICS",challenge:"CHALLENGE",difficulty:"Training difficulty",easy:"Easy · 8 guesses",normal:"Normal · 6 guesses",hardcore:"Hardcore · 5 guesses",points:"Rating points",trainingWins:"Training wins",trainingPlayed:"Training games",challengeWinsStat:"Challenges cleared",challengePlayed:"Challenges played",totalPlayed:"Total games",overallRate:"Overall win rate",achievements:"Achievements",rating:"My rating · TOP 10",challengeTitle:"Themed challenge",challengeRule:"No-repeat signal: all 4 symbols must be different.",challengeRulePair:"Echo signal: one symbol appears twice; two other symbols are distinct.",challengeRuleTwoPairs:"Double echo: two different symbols each appear twice.",challengeThemeUnique:"CLEAN SIGNAL",challengeThemePair:"ECHO SIGNAL",challengeThemeTwoPairs:"DOUBLE ECHO",challengeDone:"Today’s challenge is already complete.",challengeWin:"Challenge cleared",challengeLose:"Challenge failed",noScores:"No results yet",
+playBtn:"GO LIVE",boardLabel:"Game board",backLabel:"Delete symbol",
+exactL:"in place",partialL:"in code, wrong place",example:"Example",codeL:"secret",guessL:"guess",
+exampleWhy:"One A sits in the right place — that is 1●. Another A and one B exist in the code but sit elsewhere — that is 2○. Three of four symbols matched in total.",
+expected:"expected",details:"details",allGreen:"ALL GREEN",selfTestTitle:"SELF-TEST",
+played:"Played",winRate:"Win %",streak:"Streak",maxStreak:"Best",dist:"Guess distribution",
+lang:"Language",hard:"Hardcore · 5 guesses, consistent moves only",scan:"CRT scanlines",soundSet:"Sound",haptics:"Haptic feedback",
+reset:"Reset progress",resetQ:"RESET PROGRESS?",
+resetWarn:"Statistics, streak, today's game and settings will be erased. This cannot be undone. Only this game's keys are removed:",
+cancel:"CANCEL",resetConfirm:"RESET",
+selfTest:"SELF-TEST · 30 tests",acc:"STEPS 2–4 ACCEPTANCE · 15 checks",demo:"GUIDED DEMO (ABCA)",
+accTitle:"ACCEPTANCE · STEP 2",acc3Title:"ACCEPTANCE · STEP 3",acc4Title:"ACCEPTANCE · STEP 4",
+accNote1:"Daily state persists: before a manual re-run use ⚙ → Reset progress. Games played via ?date count into statistics.",
+acc3Note:"Step 3 runs against an isolated copy of statistics — your real progress is untouched.",
+acc4Note:"Step 4 verifies translation coverage, the help example and safe reset — without writing to storage.",
+accToday:"Today UTC",
+demoStart:"DEMO: secret locked to ABCA",demoPass:"DEMO PASS: 4/4 control values matched",
+demoFail:"DEMO FAIL: values mismatched",demoBadge:"DEMO: ABCA",
+version:"version",shareTitle:"CIPHER",footer:"offline · no trackers · single file",
+a2r1:"?date=20261206 → #{i} · code {c} · win on guess 1",
+a2r2:"?date=20261207 → #{i} · code {c} · AABB→{f} · state restores",
+a2r3:"after finish input is locked, countdown ticks",
+a2r4:"self-test green, 5 daily-code vectors",
+a2r5:"no params = today UTC (#{i})",
+a3r1:"01→02 consecutive: streak {s}, best {m}",
+a3r2:"loss resets win streak: current {s}, best {m}",
+a3r3:"win on guess 1: header + 🟩🟩🟩🟩 + link without ?date",
+a3r4:"loss → «X/6», 6 rows, secret never revealed",
+a3r5:"histogram 3→{a}, 4→{b}; wins {r}%",
+a4r1:"STRINGS: {n} keys, uk = en, none empty",
+a4r2:"share translated: «CIPHER #6 · 1/6» / «ШИФР #6 · 1/6» / «X/6»",
+a4r3:"toasts and hints translated (uk ≠ en)",
+a4r4:"Help: 5 rules + example ABCA/AABB = 1●2○ + explanation",
+a4r5:"reset touches only cipher.* (3 of 5); first run uses flag",
+rules:["The system picked a code of 4 symbols A–F. Symbols may repeat.",
+"You have 6 guesses (5 in hardcore). Type 4 symbols and press ENTER.",
+"After each guess: n● — symbols in the right place; m○ — symbols in the code but misplaced.",
+"The daily code is the same for everyone and resets at midnight UTC. Training is unlimited random codes.",
+"Share your result: the emoji grid never reveals the secret."]}
+};
+const t=k=>STRINGS[settings.lang][k]??STRINGS.uk[k]??k;
+const SEO_COPY={
+ uk:{title:"CIPHER-4 — щоденна логічна головоломка",intro:"Зламайте секретний код із чотирьох символів. Використовуйте логічні підказки, плануйте кожну спробу та розв’язуйте щоденну загадку, спільну для всіх гравців.",howTitle:"Як грати",how:"Введіть чотири символи від A до F. Точні збіги показують символи на правильних позиціях; часткові — символи, які є в коді, але стоять в іншому місці.",featuresTitle:"Щоденна загадка, випробування та статистика",features:"Грайте у щоденний шифр, проходьте тематичні випробування, тренуйтеся на різних рівнях складності, відкривайте досягнення та переглядайте особисту статистику. За розміщення на HTTPS гру можна встановити як PWA.",privacy:"Особистий прогрес зберігається на цьому пристрої. Необов’язкова анонімна аналітика надсилається лише після вашої згоди."},
+ en:{title:"CIPHER-4 — Daily Logic Puzzle",intro:"Crack a secret code made of four symbols. Use logical clues, plan every guess and solve the daily puzzle shared by all players.",howTitle:"How to play",how:"Enter four symbols from A to F. Exact matches show symbols in the correct positions; partial matches show symbols that belong in the code but are in a different position.",featuresTitle:"Daily puzzle, challenges and statistics",features:"Play the daily cipher, complete themed challenges, practise at different difficulty levels, unlock achievements and review your personal statistics. When hosted over HTTPS, the game can be installed as a PWA.",privacy:"Personal progress is stored on this device. Optional anonymous analytics are sent only after you consent."}
+};
+function renderSeo(){const c=SEO_COPY[settings.lang];[['seoTitle','title'],['seoIntro','intro'],['seoHowTitle','howTitle'],['seoHow','how'],['seoFeaturesTitle','featuresTitle'],['seoFeatures','features'],['seoPrivacy','privacy']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.textContent=c[k]})}
+
+
+/* ================= audio & haptics ================= */
+let AC=null,master=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+  AC=new C();master=AC.createGain();master.gain.value=.14;master.connect(AC.destination)}
+  if(AC.state==="suspended")AC.resume();return AC}
+function beep(f,d=.06,type="square",when=0,v=1){if(!settings.sound)return;
+  try{const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
+  const t0=c.currentTime+when;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.008);
+  g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(master);o.start(t0);o.stop(t0+d+.03)}catch(e){}}
+function haptic(p){if(!settings.haptics)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+const sndKey=()=>beep(660,.045,"square",0,.5);
+const sndBack=()=>beep(300,.05,"square",0,.4);
+const sndReject=()=>{beep(160,.13,"sawtooth",0,.5);haptic([18,40,18])};
+const sndFb=()=>{beep(520,.05,"sine",0,.6);beep(780,.06,"sine",.07,.6);haptic(12)};
+const sndWin=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,.13,"triangle",i*.09,.7));haptic([28,50,28,50,60])};
+const sndLose=()=>{beep(392,.16,"sawtooth",0,.45);beep(262,.3,"sawtooth",.15,.45);haptic(120)};
+let camTimer=null;
+function camShake(){if(REDUCED)return;const a=$("#app");a.classList.remove("cam");void a.offsetWidth;a.classList.add("cam");
+  clearTimeout(camTimer);camTimer=setTimeout(()=>a.classList.remove("cam"),420)}
+
+/* ================= particles ================= */
+const fx=$("#fx"),fctx=fx.getContext("2d");let FW=0,FH=0,parts=[],raf=null;
+function fxResize(){const dpr=Math.min(devicePixelRatio||1,2);FW=innerWidth;FH=innerHeight;
+  fx.width=FW*dpr;fx.height=FH*dpr;fx.style.width=FW+"px";fx.style.height=FH+"px";fctx.setTransform(dpr,0,0,dpr,0,0)}
+function burst(x,y){if(REDUCED)return;const cols=["#3aff8c","#38c8ff","#ffb020","#ff4fa3","#8f7bff","#d9ffe8"];
+  for(let i=0;i<90;i++){const a=Math.random()*Math.PI*2,sp=2+Math.random()*5.5;
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.2,l:1,s:2+Math.random()*3,c:cols[i%6]})}
+  if(!raf)fxLoop()}
+function fxLoop(){raf=requestAnimationFrame(fxLoop);fctx.clearRect(0,0,FW,FH);
+  parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.985;p.l-=.012;
+    fctx.globalAlpha=Math.max(p.l,0);fctx.fillStyle=p.c;fctx.fillRect(p.x,p.y,p.s,p.s*1.6)}
+  fctx.globalAlpha=1;
+  if(!parts.length){cancelAnimationFrame(raf);raf=null;fctx.clearRect(0,0,FW,FH)}}
+
+/* ================= dates ================= */
+function effNow(){if(dateOverride){return new Date(Date.UTC(+dateOverride.slice(0,4),+dateOverride.slice(4,6)-1,+dateOverride.slice(6,8)))}
+  const n=new Date();return new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()))}
+const dkey=d=>d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();
+const diso=d=>d.toISOString().slice(0,10);
+const issueNo=()=>issueFor(effNow().getTime());
+const pad2=n=>String(n).padStart(2,"0");
+function fmtCountdown(sec){const s=Math.max(0,Math.floor(sec));
+  return pad2(Math.floor(s/3600))+":"+pad2(Math.floor(s%3600/60))+":"+pad2(s%60)}
+
+/* ================= game state ================= */
+let mode="daily",game=null,buffer=[],busy=false,curKey=null,modalOpen=null,demo=null,demoToken=0;
+function restoreDailyState(raw,secret,defaultHard){
+  const hard=raw&&typeof raw.hard==="boolean"?raw.hard:!!defaultHard;
+  const max=hard?5:6;
+  const restored={secret,guesses:[],max,hard,status:"playing"};
+  if(!raw||!Array.isArray(raw.guesses))return restored;
+  for(const row of raw.guesses){
+    if(restored.guesses.length>=max||!validFeedbackRow(row))break;
+    const actual=feedback(secret,row.g);
+    if(actual.exact!==row.ex||actual.partial!==row.pa)break;
+    if(restored.guesses.length&&restored.guesses[restored.guesses.length-1].ex===4)break;
+    restored.guesses.push({g:row.g,ex:actual.exact,pa:actual.partial});
+  }
+  const solved=restored.guesses.length>0&&restored.guesses[restored.guesses.length-1].ex===4;
+  if(solved)restored.status="won";
+  else if(restored.guesses.length>=max)restored.status="lost";
+  else if(raw.status==="won"||raw.status==="lost"){
+    // A terminal status is trusted only when it follows from the validated history.
+    restored.status="playing";
+  }
+  return restored;
+}
+function startDaily(){
+  demo=null;curKey=dkey(effNow());
+  const st=store.get("cipher.state."+curKey);
+  game=restoreDailyState(st,codeFromSeed(curKey),false);
+  // Recover a result if the tab was closed after the final guess was saved but
+  // before the result/statistics callback completed.
+  if(game.status!=="playing"){
+    Object.assign(stats,recordDailyResultIfNeeded(stats,game.status==="won",game.guesses.length,diso(effNow())));
+    saveStats();recordProfileResult(game,"daily","daily-"+curKey);
+  }
+  // Rewrite sanitized state so malformed or obsolete persisted data is not reused.
+  saveDaily();
+  buffer=[];busy=false;renderAll();
+}
+function shuffleSeeded(items,seed){const r=mulberry32(seed>>>0),a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function uniqueCodeFromSeed(seed){return shuffleSeeded(LET.split(""),seed).slice(0,4).join("")}
+function challengeSpec(dateKey){const type=((dateKey%3)+3)%3;return type===0?"unique":type===1?"onePair":"twoPairs"}
+function challengeValidGuess(g,type){if(!validGuess(g))return false;const counts=LET.split("").map(c=>[...g].filter(x=>x===c).length).filter(n=>n>0).sort((a,b)=>b-a);return type==="unique"?counts.join(",")==="1,1,1,1":type==="onePair"?counts.join(",")==="2,1,1":type==="twoPairs"?counts.join(",")==="2,2":false}
+function challengeSecretFromSeed(seed,type){const r=mulberry32(seed>>>0),letters=shuffleSeeded(LET.split(""),seed);let pool;if(type==="unique")return letters.slice(0,4).join("");if(type==="onePair")pool=[letters[0],letters[0],letters[1],letters[2]];else pool=[letters[0],letters[0],letters[1],letters[1]];return shuffleSeeded(pool,Math.floor(r()*4294967295)).join("")}
+function challengeRuleText(type){return t(type==="unique"?"challengeRule":type==="onePair"?"challengeRulePair":"challengeRuleTwoPairs")}
+function challengeThemeText(type){return t(type==="unique"?"challengeThemeUnique":type==="onePair"?"challengeThemePair":"challengeThemeTwoPairs")}
+function restoreChallengeState(raw,secret,type){
+  const rows=raw&&Array.isArray(raw.guesses)?raw.guesses:[];const valid=[];
+  for(const row of rows){if(!validFeedbackRow(row)||!challengeValidGuess(row.g,type))break;valid.push(row)}
+  return restoreDailyState({...raw,guesses:valid,hard:false},secret,false);
+}
+function difficultyConfig(level){return ({easy:{max:8,hard:false},normal:{max:6,hard:false},hardcore:{max:5,hard:true}})[level]||{max:6,hard:false}}
+function startChallenge(){
+  demo=null;mode="challenge";curKey=dkey(effNow());
+  const key="cipher.challenge."+curKey,type=challengeSpec(curKey),secret=challengeSecretFromSeed((curKey^0x5f3759df)>>>0,type);
+  const raw=store.get(key);game=restoreChallengeState(raw,secret,type);game.max=6;game.hard=false;game.challenge=true;game.challengeType=type;
+  if(game.status!=="playing")recordProfileResult(game,"challenge","challenge-"+curKey);
+  buffer=[];busy=false;renderAll();
+}
+function startTraining(){
+  demo=null;mode="training";
+  const level=difficultyConfig(settings.difficulty);
+  game={secret:DEBUG||codeFromSeed(Math.floor(Math.random()*4294967296)),
+        guesses:[],max:level.max,hard:level.hard,status:"playing",difficulty:settings.difficulty,sessionId:"training-"+Date.now()+"-"+Math.random().toString(36).slice(2)};
+  buffer=[];busy=false;renderAll();
+}
+function saveDaily(){if(mode==="daily")store.set("cipher.state."+curKey,{version:2,guesses:game.guesses,status:game.status,hard:game.hard});else if(mode==="challenge")store.set("cipher.challenge."+curKey,{version:2,guesses:game.guesses,status:game.status,hard:false})}
+
+/* ================= rendering ================= */
+const board=$("#board"),statusEl=$("#status"),actionsEl=$("#actions");
+function tileSpan(ch,extra){const s=document.createElement("span");s.className="tile"+(extra?" "+extra:"");
+  if(ch){s.textContent=ch;s.classList.add("filled");s.style.setProperty("--c",SYM[ch])}return s}
+function fbHTML(f){return `<b class="ex">${f.ex}●</b> <b class="pa">${f.pa}○</b>`}
+function renderBoard(revealIdx=-1){
+  if(!game)return;
+  board.innerHTML="";
+  for(let i=0;i<game.max;i++){
+    const row=document.createElement("div");row.className="row";row.dataset.i=i;
+    const tiles=document.createElement("div");tiles.className="tiles";
+    const fb=document.createElement("div");fb.className="fb";
+    if(i<game.guesses.length){
+      const g=game.guesses[i];
+      for(let j=0;j<4;j++){const s=tileSpan(g.g[j]);s.style.setProperty("--i",j);tiles.appendChild(s)}
+      fb.innerHTML=fbHTML(g);
+      if(game.demo&&game.demo.expect[i]){
+        const [e,p]=game.demo.expect[i];
+        const ok=g.ex===e&&g.pa===p;
+        fb.innerHTML+=`<span class="chk ${ok?"ok":"bad"}" title="${t("expected")} ${e}●${p}○">${ok?"✓":"✗"}</span>`;
+      }
+      if(revealIdx===i){row.classList.add("reveal");fb.classList.add("pending")}
+      else fb.classList.add("show");
+      if(game.status==="won"&&i===game.guesses.length-1)row.classList.add("win");
+    }else if(i===game.guesses.length&&game.status==="playing"){
+      row.classList.add("active");
+      for(let j=0;j<4;j++){
+        const ch=buffer[j]||null;const s=tileSpan(ch);
+        if(j===buffer.length)s.classList.add("next");
+        if(ch&&j===buffer.length-1&&revealIdx===-2)s.classList.add("pop");
+        tiles.appendChild(s)}
+      fb.innerHTML="<span style='opacity:.25'>··</span>";
+    }else{
+      for(let j=0;j<4;j++)tiles.appendChild(tileSpan(null));
+      fb.innerHTML="";
+    }
+    row.appendChild(tiles);row.appendChild(fb);board.appendChild(row);
+  }
+}
+function secretSpans(){return [...game.secret].map(c=>`<span class="secL" style="color:${SYM[c]}">${c}</span>`).join("")}
+function leftHTML(){
+  const used=game.guesses.length,left=game.max-used;
+  return `<span class="left">${t("left")}: <b>${"●".repeat(left)}</b><i>${"○".repeat(used)}</i> ${left}/${game.max}</span>`;
+}
+function renderStatus(){
+  if(!game){statusEl.innerHTML="";return}
+  let h="";
+  if(mode==="daily"||mode==="challenge"){
+    h=`<span style="color:var(--ink)">${mode==="challenge"?t("challengeTitle"):t("statusDaily")} #${issueNo()}</span> · ${diso(effNow())}`;
+    if(dateOverride)h+=`<span class="badge">${t("testDate")}</span>`;
+    if(game.status==="won")h+=`<br><span class="win">${mode==="challenge"?t("challengeWin"):t("win")} · ${game.guesses.length}/${game.max}</span>${mode==="daily"?` · ${t("streak")}: ${stats.streak}`:""}`;
+    else if(game.status==="lost")h+=`<br><span class="lose">${mode==="challenge"?t("challengeLose"):t("lose")}</span> · ${t("secretWas")}: ${secretSpans()}`;
+    else h+=`<br>${leftHTML()}`;
+    if(game.status!=="playing")h+=`<br><span id="cd"></span>`;
+  }else{
+    h=`<span style="color:var(--ink)">${t("statusTrain")}</span>`;
+    if(demo||game.demo)h+=`<span class="badge">${t("demoBadge")}</span>`;
+    else if(DEBUG)h+=`<span class="badge">${t("debug")}: ${DEBUG}</span>`;
+    if(game.status==="won")h+=`<br><span class="win">${t("win")} · ${game.guesses.length}/${game.max}</span>`;
+    else if(game.status==="lost")h+=`<br><span class="lose">${t("lose")}</span> · ${t("secretWas")}: ${secretSpans()}`;
+    else h+=`<br>${leftHTML()}`;
+  }
+  statusEl.innerHTML=h;tickCd();
+}
+function renderActions(){
+  if(!game)return;
+  actionsEl.innerHTML="";
+  if(mode==="daily"||mode==="challenge"){
+    if(mode==="challenge"){const q=document.createElement("span");q.className="hint";q.textContent=challengeThemeText(game.challengeType)+" · "+challengeRuleText(game.challengeType);actionsEl.appendChild(q)}
+    if(game.status==="playing"){const s=document.createElement("span");s.className="hint";s.textContent=t("typeHint");actionsEl.appendChild(s)}
+    else{
+      const sh=document.createElement("button");sh.className="btn primary pulse";sh.type="button";sh.textContent=t("share");
+      sh.addEventListener("click",shareResult);actionsEl.appendChild(sh);
+      const st=document.createElement("button");st.className="btn";st.type="button";st.textContent=t("statsTitle");
+      st.addEventListener("click",openStats);actionsEl.appendChild(st);
+    }
+  }else{
+    const nb=document.createElement("button");nb.className="btn"+(game.status!=="playing"?" primary pulse":"");nb.type="button";
+    nb.textContent=t("newCode");nb.addEventListener("click",()=>{startTraining();sndKey()});actionsEl.appendChild(nb);
+    if(game.status==="playing"){const s=document.createElement("span");s.className="hint";s.textContent=t("typeHint");actionsEl.appendChild(s)}
+  }
+}
+function renderHeader(){$("#hdrIssue").textContent=`${t("shareTitle")} #${issueNo()}`}
+function renderTabs(){
+  $("#tabDaily").textContent=`${t("daily")} · #${issueNo()}`;$("#tabChallenge").textContent=t("challenge");$("#tabTrain").textContent=t("training");
+  $("#tabDaily").classList.toggle("active",mode==="daily");$("#tabChallenge").classList.toggle("active",mode==="challenge");$("#tabTrain").classList.toggle("active",mode==="training");
+}
+function renderKb(){$("#enterKey").textContent=t("enter");$("#backKey").setAttribute("aria-label",t("backLabel"));
+  board.setAttribute("aria-label",t("boardLabel"))}
+function renderAll(){renderHeader();renderTabs();renderBoard();renderStatus();renderActions();renderKb()}
+
+/* ================= input ================= */
+function shakeActive(){const r=board.querySelector(".row.active");if(r){r.classList.remove("shake");void r.offsetWidth;r.classList.add("shake")}}
+function press(k){
+  if(demo||busy||!canInput(game)||modalOpen)return;
+  if(k==="BACK"){if(buffer.length){buffer.pop();sndBack();renderBoard(-2)}return}
+  if(k==="ENTER"){submit();return}
+  if(LET.includes(k)&&buffer.length<4){buffer.push(k);sndKey();renderBoard(-2)}
+}
+function submit(){
+  const g=buffer.join("");
+  if(g.length<4){shakeActive();toast(t("notFull"));sndReject();return}
+  if(mode==="challenge"&&!challengeValidGuess(g,game.challengeType)){shakeActive();toast(challengeRuleText(game.challengeType));sndReject();return}
+  if(game.hard){const c=consistency(game.guesses,g);
+    if(!c.ok){shakeActive();toast(t("conflict")+c.hint);sndReject();return}}
+  const f=feedback(game.secret,g);
+  game.guesses.push({g,ex:f.exact,pa:f.partial});
+  buffer=[];busy=true;saveDaily();
+  renderBoard(game.guesses.length-1);renderStatus();
+  setTimeout(()=>{
+    busy=false;sndFb();
+    if(f.exact===4)finish("won");
+    else if(game.guesses.length>=game.max)finish("lost");
+    else{renderBoard();renderStatus()}
+  },REDUCED?60:640);
+}
+function finish(s){
+  game.status=s;saveDaily();
+  if(mode==="daily"){
+    Object.assign(stats,recordDailyResultIfNeeded(stats,s==="won",game.guesses.length,diso(effNow())));saveStats();recordProfileResult(game,"daily","daily-"+curKey);
+  }else if(mode==="challenge")recordProfileResult(game,"challenge","challenge-"+curKey);
+  else if(mode==="training")recordProfileResult(game,"training",game.sessionId||("training-"+Date.now()));
+  renderBoard();renderStatus();renderActions();
+  if(s==="won"){sndWin();const r=board.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}
+  else{sndLose();camShake()}
+  if(mode!=="training")setTimeout(()=>{if(!modalOpen)openStats()},1200);
+}
+
+/* ================= guided demo ================= */
+const DEMO_SEQ=["AABB","BCAA","ABBA","ABCA"];
+const DEMO_EXPECT=[[1,2],[1,3],[3,0],[4,0]];
+function startDemo(){
+  closeModal();mode="training";demoToken++;
+  game={secret:"ABCA",guesses:[],max:6,hard:false,status:"playing",demo:{expect:DEMO_EXPECT}};
+  buffer=[];busy=false;demo={id:demoToken,i:0,ok:true};
+  renderAll();toast(t("demoStart"));
+  setTimeout(()=>demoStep(demoToken),500);
+}
+function demoStep(tok){
+  if(!demo||demo.id!==tok)return;
+  if(demo.i>=DEMO_SEQ.length){const ok=demo.ok;demo=null;renderStatus();toast(ok?t("demoPass"):t("demoFail"));return}
+  const idx=demo.i;
+  buffer=[...DEMO_SEQ[idx]];renderBoard(-2);
+  setTimeout(()=>{
+    if(!demo||demo.id!==tok)return;
+    const before=game.guesses.length;
+    submit();
+    const got=game.guesses[before];
+    const [e,p]=DEMO_EXPECT[idx];
+    if(!got||got.ex!==e||got.pa!==p)demo.ok=false;
+    demo.i++;
+    setTimeout(()=>demoStep(tok),REDUCED?150:1000);
+  },350);
+}
+
+/* ================= share ================= */
+function buildShareText(){return buildShareTextFor(game,issueNo(),location.href.split(/[?#]/)[0],settings.lang)}
+async function shareResult(){
+  const text=buildShareText();
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast(t("copied"))}
+  catch(e){
+    try{const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();
+      toast(ok?t("copied"):t("copyFail"))}catch(e2){toast(t("copyFail"))}
+  }
+}
+
+/* ================= distribution: PWA, invites, privacy-safe analytics ================= */
+let installPromptEvent=null;
+const ANALYTICS_ENDPOINT="/api/events";
+function analyticsAllowed(){return store.get("cipher.analyticsConsent")===true}
+function anonymousAnalyticsId(){let id=store.get("cipher.analyticsId");if(!id){id=(typeof crypto!=="undefined"&&crypto.randomUUID)?crypto.randomUUID():"anon-"+Math.random().toString(36).slice(2)+Date.now().toString(36);store.set("cipher.analyticsId",id)}return id}
+function trackEvent(name,extra={}){
+  if(!analyticsAllowed()||!/^([a-z_]{2,32})$/.test(name))return;
+  const payload={id:anonymousAnalyticsId(),event:name,lang:settings.lang,day:diso(effNow()),...extra};
+  try{fetch(ANALYTICS_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch(e){}
+}
+async function inviteFriends(){trackEvent("invite_click");const url=location.href.split(/[?#]/)[0];const text=t("inviteText")+"\n"+url;
+  if(navigator.share){try{await navigator.share({title:"CIPHER-4",text,url});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast(t("copied"))}catch(e){toast(t("copyFail"))}
+}
+async function installGame(){
+  if(installPromptEvent){installPromptEvent.prompt();const choice=await installPromptEvent.userChoice;trackEvent(choice.outcome==="accepted"?"pwa_install":"pwa_install_dismiss");installPromptEvent=null;return}
+  if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches){toast(settings.lang==="en"?"CIPHER-4 is already installed.":"CIPHER-4 вже встановлено.");return}
+  toast(t("installHelp"));
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPromptEvent=e;$("#installBtn").classList.add("on")});
+window.addEventListener("appinstalled",()=>{trackEvent("pwa_installed");toast(settings.lang==="en"?"CIPHER-4 installed.":"CIPHER-4 встановлено.")});
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").then(()=>trackEvent("app_open")).catch(()=>{}));
+}
+/* ================= toast ================= */
+let toastTimer=null;
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
+
+/* ================= clock ================= */
+function tickCd(){
+  const cd=$("#cd");if(!cd)return;
+  const now=new Date();
+  const next=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+1);
+  cd.textContent=`${t("nextIn")} ${fmtCountdown((next-now.getTime())/1000)}`;
+}
+setInterval(()=>{
+  if((mode==="daily"||mode==="challenge")&&game&&game.status!=="playing")tickCd();
+  if(!dateOverride&&(mode==="daily"||mode==="challenge")&&curKey!==null&&dkey(effNow())!==curKey){if(mode==="challenge")startChallenge();else startDaily();toast(t("newDaily"))}
+},1000);
+
+/* ================= modals ================= */
+function openModal(id){closeModal();modalOpen=id;const m=$(id);m.hidden=false;
+  const c=m.querySelector(".mclose");if(c)c.focus()}
+function closeModal(){if(!modalOpen)return;$(modalOpen).hidden=true;modalOpen=null}
+function fillHelp(){
+  $("#rules").innerHTML=t("rules").map(r=>`<li>${r}</li>`).join("");
+  const mini=(word,ghost)=>`<div class="extiles">${[...word].map(c=>`<span class="extile${ghost?" ghost":""}" style="--c:${SYM[c]}">${c}</span>`).join("")}</div>`;
+  $("#example").innerHTML=
+    `<div class="exrow">${mini("ABCA",true)}<div class="fb" style="font-size:11px;color:var(--dim)">${t("codeL")}</div></div>`+
+    `<div class="exrow">${mini("AABB",false)}<div class="fb">${fbHTML({ex:1,pa:2})}</div></div>`;
+}
+function fillStats(){
+  $("#stPlayed").textContent=stats.played;
+  $("#stWin").textContent=stats.played?Math.round(stats.wins/stats.played*100):0;
+  $("#stStreak").textContent=stats.streak;
+  $("#stMax").textContent=stats.maxStreak;
+  $("#stPoints").textContent=profile.totalPoints;$("#stTraining").textContent=profile.trainingWins;$("#stTrainingPlayed").textContent=profile.trainingPlayed;$("#stChallenge").textContent=profile.challengeWins;$("#stChallengePlayed").textContent=profile.challengePlayed;$("#stTotalPlayed").textContent=profile.totalPlayed;$("#stOverallRate").textContent=profile.totalPlayed?Math.round(profile.totalWins/profile.totalPlayed*100)+"%":"0%";
+  const lang=settings.lang;
+  $("#achievementList").innerHTML=ACHIEVEMENTS.map(a=>{const ok=profile.unlocked.includes(a.id);return `<li class="${ok?"":"locked"}"><b>${ok?"✓":"○"} ${a.title[lang]}</b><br><span>${a.desc[lang]} · +${a.bonus}</span></li>`}).join("");
+  const top=profile.results.slice().sort((a,b)=>b.score-a.score||a.date.localeCompare(b.date)).slice(0,10);
+  $("#leaderboard").innerHTML=top.length?top.map((r,i)=>`<li><span>${i+1}. ${r.kind.toUpperCase()} · ${r.date}</span><b>${r.score}</b></li>`).join(""):`<li>${t("noScores")}</li>`;
+  const mx=Math.max(1,...stats.dist);const cols=[SYM.A,SYM.B,SYM.C,SYM.D,SYM.E,SYM.F];
+  $("#hist").innerHTML=stats.dist.map((v,i)=>
+    `<div class="hcol"><span class="hval">${v}</span><div class="hbar" style="--c:${cols[i]};height:${6+v/mx*72}px"></div><span class="hidx">${i+1}</span></div>`).join("");
+  $("#stShare").disabled=!((mode==="daily"||mode==="challenge")&&game&&game.status!=="playing");
+}
+function openStats(){fillStats();openModal("#mStats")}
+
+/* ================= settings / i18n ================= */
+function applyI18n(){
+  document.documentElement.lang=settings.lang;
+  document.title=t("docTitle");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
+  fillHelp();renderAll();renderSoundBtn();renderSeo();
+  if(modalOpen==="#mStats")fillStats();
+  if(!$("#tests").hidden)renderTests();
+}
+function renderSoundBtn(){
+  const b=$("#sndBtn");b.classList.toggle("on",settings.sound);b.classList.toggle("off",!settings.sound);
+  $("#sndState").textContent=settings.sound?t("on"):t("off");
+  b.querySelector(".snd-waves").style.display=settings.sound?"":"none";
+  b.querySelector(".snd-mute").style.display=settings.sound?"none":"";
+  b.title=t("sound")+" "+(settings.sound?t("on"):t("off"));
+}
+function syncSettingsUI(){
+  $("#setLang").value=settings.lang;$("#setDifficulty").value=settings.difficulty;
+  $("#setScan").checked=settings.scan;$("#setSound").checked=settings.sound;$("#setHaptics").checked=settings.haptics;$("#setAnalytics").checked=analyticsAllowed();
+  document.body.classList.toggle("no-scan",!settings.scan);
+}
+
+/* ================= self-tests ================= */
+function runTests(){
+  const R=[];const T=(n,ok)=>{R.push({n,ok:!!ok});console.assert(ok,"TEST FAIL: "+n)};
+  const fbv=[["ABCA","AABB",1,2],["ABBA","BAAB",0,4],["ABCA","ABBA",3,0],["ABCA","BCAA",1,3],
+             ["AAAA","BBBB",0,0],["ABCD","ABCD",4,0],["ABCA","ABCD",3,0],["AAAA","AAAB",3,0]];
+  fbv.forEach(([s,g,e,p])=>{const f=feedback(s,g);T(`feedback ${s}/${g} → ${e}●${p}○`,f.exact===e&&f.partial===p)});
+  [[20261201,"BBAE"],[20261202,"FFBF"],[20261206,"EAEB"],[20261207,"AFFD"],[20270101,"DBEA"]]
+    .forEach(([d,c])=>T(`daily ${d} → ${c}`,codeFromSeed(d)===c));
+  T("issue: 2026-12-01 → #1",issueFor(Date.UTC(2026,11,1))===1);
+  T("issue: 2026-12-06 → #6",issueFor(Date.UTC(2026,11,6))===6);
+  T("issue: 2027-01-01 → #32",issueFor(Date.UTC(2027,0,1))===32);
+  T("countdown: 3661s → 01:01:01",fmtCountdown(3661)==="01:01:01");
+  T("win streak: consecutive wins increment",updateStreak("2026-12-05","2026-12-06",3,true)===4);
+  T("win streak: gap restarts at one",updateStreak("2026-12-01","2026-12-06",3,true)===1);
+  T("win streak: same-day duplicate holds",updateStreak("2026-12-06","2026-12-06",3,true)===3);
+  T("win streak: loss resets to zero",updateStreak("2026-12-05","2026-12-06",3,false)===0);
+  T("win streak: first win starts at one",updateStreak(null,"2026-12-06",0,true)===1);
+  const h=[{g:"AABB",ex:1,pa:2}];
+  T("hardcore: ABCA remains a possible secret",consistency(h,"ABCA").ok===true);
+  T("hardcore: AAAA contradicts clue 1",consistency(h,"AAAA").ok===false&&consistency(h,"AAAA").hint===1);
+  T("hardcore: malformed guess rejected",consistency(h,"AB1A").ok===false);
+  T("hardcore: independent candidate count",consistency(h,"ABCA").possible===ALL_CODES.filter(c=>{const f=feedback(c,"AABB");return f.exact===1&&f.partial===2}).length);
+  const oracleFeedback=(secret,guess)=>{
+    let exact=0;const remaining={};
+    for(let i=0;i<4;i++){if(secret[i]===guess[i])exact++;else remaining[secret[i]]=(remaining[secret[i]]||0)+1}
+    let partial=0;for(let i=0;i<4;i++)if(secret[i]!==guess[i]&&remaining[guess[i]]>0){partial++;remaining[guess[i]]--}
+    return{exact,partial};
+  };
+  let oracleOK=true;
+  for(let k=0;k<36;k++){
+    const secret=ALL_CODES[(k*37)%ALL_CODES.length],history=[];
+    for(let j=0;j<3;j++){const g=ALL_CODES[(k*53+j*101)%ALL_CODES.length],f=oracleFeedback(secret,g);history.push({g,ex:f.exact,pa:f.partial})}
+    const candidate=ALL_CODES[(k*71+211)%ALL_CODES.length];
+    const expected=history.every(row=>{const f=oracleFeedback(candidate,row.g);return f.exact===row.ex&&f.partial===row.pa});
+    if(consistency(history,candidate).ok!==expected)oracleOK=false;
+  }
+  T("hardcore: independent oracle agrees on 36 histories",oracleOK);
+  const secret="ABCA",g1=feedback(secret,"AABB"),g2=feedback(secret,"BCAA");
+  const saved={version:2,hard:false,status:"playing",guesses:[{g:"AABB",ex:g1.exact,pa:g1.partial},{g:"BCAA",ex:g2.exact,pa:g2.partial}]};
+  const restored=restoreDailyState(JSON.parse(JSON.stringify(saved)),secret,false);
+  T("restore: valid active game round-trip",restored.status==="playing"&&restored.guesses.length===2&&restored.guesses[1].g==="BCAA");
+  const corrupt=restoreDailyState({hard:false,status:"won",guesses:[{g:"AABB",ex:4,pa:0}]},secret,false);
+  T("restore: rejects forged feedback and terminal status",corrupt.guesses.length===0&&corrupt.status==="playing");
+  const won=restoreDailyState({hard:true,status:"playing",guesses:[{g:secret,ex:4,pa:0}]},secret,false);
+  T("restore: derives win from verified final guess",won.status==="won"&&won.max===5);
+  const lostRows=["AAAA","BBBB","CCCC","DDDD","EEEE","FFFF"].slice(0,6).map(g=>{const f=feedback(secret,g);return{g,ex:f.exact,pa:f.partial}});
+  const lost=restoreDailyState({hard:false,status:"playing",guesses:lostRows},secret,false);
+  T("restore: derives loss after final allowed attempt",lost.status==="lost"&&lost.guesses.length===6);
+  const fakeData={};const fakeStorage={getItem:k=>fakeData[k]??null,setItem:(k,v)=>{fakeData[k]=v}};
+  const testStore=createStore(fakeStorage,{});testStore.set("cipher.state.test",saved);
+  const diskCopy=testStore.get("cipher.state.test");
+  const diskRestore=restoreDailyState(diskCopy,secret,false);
+  T("storage: JSON save/read restores full game",diskRestore.guesses.length===2&&diskRestore.guesses[0].g==="AABB"&&diskRestore.status==="playing");
+  const blockedStore=createStore({getItem:()=>{throw Error("blocked")},setItem:()=>{throw Error("blocked")}},{});
+  blockedStore.set("cipher.state.test",saved);
+  T("storage: blocked storage falls back to memory",blockedStore.get("cipher.state.test").guesses.length===2);
+  const rows=shareRows([{ex:1,pa:2},{ex:0,pa:4},{ex:3,pa:0},{ex:4,pa:0}]);
+  T("share grid exact",rows.join("|")==="🟩🟨🟨⬛|🟨🟨🟨🟨|🟩🟩🟩⬛|🟩🟩🟩🟩");
+  const s1=applyResult(emptyStats(),true,2,"2026-12-05");
+  const s2=applyResult(s1,true,5,"2026-12-06");
+  T("stats: streak 2, dist 2&5",s2.streak===2&&s2.dist[1]===1&&s2.dist[4]===1&&s2.wins===2&&s2.played===2);
+  const lossStats=applyResult(s2,false,6,"2026-12-07");
+  T("stats: loss keeps wins",lossStats.wins===2);
+  T("stats: loss resets current win streak",lossStats.streak===0&&lossStats.maxStreak===2);
+  T("stats: next-day win restarts at one",applyResult(lossStats,true,2,"2026-12-08").streak===1);
+  const once=recordDailyResultIfNeeded(emptyStats(),true,2,"2026-12-09");
+  const twice=recordDailyResultIfNeeded(once,true,2,"2026-12-09");
+  T("stats: daily completion is idempotent",twice.played===1&&twice.wins===1&&twice.dist[1]===1);
+  const migrated=normalizeStats({played:8,wins:5,dist:[1,1,1,1,1,0],streak:6,maxStreak:7,lastDate:"2026-12-06"});
+  T("stats: legacy participation streak is reset safely",migrated.played===8&&migrated.wins===5&&migrated.streak===0&&migrated.maxStreak===0&&migrated.streakVersion===2);
+  T("share: loss header X/6",buildShareTextFor({status:"lost",max:6,guesses:[]},9,"https://x/","uk").split("\n")[0]==="ШИФР #9 · X/6");
+  T("i18n: uk/en key parity",Object.keys(STRINGS.uk).sort().join("|")===Object.keys(STRINGS.en).sort().join("|"));
+  T("difficulty: easy has 8 guesses",difficultyConfig("easy").max===8&&!difficultyConfig("easy").hard);
+  T("difficulty: normal has 6 guesses",difficultyConfig("normal").max===6&&!difficultyConfig("normal").hard);
+  T("difficulty: hardcore has 5 guesses and consistency",difficultyConfig("hardcore").max===5&&difficultyConfig("hardcore").hard);
+  T("difficulty: unknown value safely defaults",difficultyConfig("unexpected").max===6);
+  const uc=uniqueCodeFromSeed(20261207);
+  T("challenge: daily seed is deterministic",uc===uniqueCodeFromSeed(20261207));
+  T("challenge: generated unique secret is valid",validGuess(uc)&&challengeValidGuess(uc,"unique"));
+  ["unique","onePair","twoPairs"].forEach(type=>{const secret=challengeSecretFromSeed(20261207,type);T("challenge: "+type+" secret matches its pattern",challengeValidGuess(secret,type))});
+  T("challenge: all three daily themes rotate",new Set([challengeSpec(20261201),challengeSpec(20261202),challengeSpec(20261203)]).size===3);
+  T("challenge: restore rejects invalid pattern guesses",restoreChallengeState({guesses:[{g:"AABB",ex:0,pa:0}],status:"playing"},"ABCD","unique").guesses.length===0);
+  T("rating: score rewards efficient wins",scoreForResult({status:"won",max:6,guesses:[{}]},"daily")>scoreForResult({status:"won",max:6,guesses:[{},{},{},{},{}]},"daily"));
+  T("rating: loss has participation points only",scoreForResult({status:"lost",max:6,guesses:[{}]},"daily")===5);
+  const np=normalizeProfile({totalPoints:-5,trainingWins:2,results:"bad",unlocked:null});
+  T("profile: corrupt fields are normalized",np.totalPoints===0&&np.trainingWins===2&&Array.isArray(np.results)&&Array.isArray(np.unlocked));
+  T("reset: only cipher.*",resetKeys(["cipher.stats","other.app","cipher.seen","theme"]).join("|")==="cipher.stats|cipher.seen");
+  let prop=true;
+  for(let s=0;s<1296;s+=7)for(let g=0;g<1296;g+=11){
+    const f=feedback(codeFromSeed(s),codeFromSeed(g+99991));
+    if(f.exact<0||f.partial<0||f.exact+f.partial>4)prop=false}
+  T("property: 0 ≤ exact+partial ≤ 4",prop);
+  return R;
+}
+/* ---- step 2 ---- */
+function acceptanceStep2(){
+  const R=[];const saved=dateOverride;
+  const real=new Date();
+  const realMS=Date.UTC(real.getUTCFullYear(),real.getUTCMonth(),real.getUTCDate());
+  const realKey=real.getUTCFullYear()*10000+(real.getUTCMonth()+1)*100+real.getUTCDate();
+  dateOverride="20261206";
+  const c6=codeFromSeed(dkey(effNow()));const i6=issueNo();
+  R.push({n:fmtTpl(t("a2r1"),{i:i6,c:c6}),ok:i6===6&&feedback(c6,c6).exact===4});
+  dateOverride="20261207";
+  const c7=codeFromSeed(dkey(effNow()));const i7=issueNo();
+  const f2=feedback(c7,"AABB");
+  const st={guesses:[{g:"AABB",ex:f2.exact,pa:f2.partial}],status:"playing",hard:false};
+  const back=JSON.parse(JSON.stringify(st));
+  R.push({n:fmtTpl(t("a2r2"),{i:i7,c:c7,f:fbTxt(f2)}),
+    ok:i7===7&&JSON.stringify(back)===JSON.stringify(st)&&canInput(back)&&f2.exact+f2.partial<=4});
+  dateOverride=saved;
+  R.push({n:t("a2r3"),
+    ok:!canInput({status:"won"})&&!canInput({status:"lost"})&&canInput({status:"playing"})&&fmtCountdown(3661)==="01:01:01"&&fmtCountdown(0)==="00:00:00"});
+  const RT=runTests();
+  R.push({n:t("a2r4"),ok:RT.every(r=>r.ok)&&RT.filter(r=>r.n.indexOf("daily ")===0).length===5});
+  dateOverride=null;
+  const iR=issueFor(realMS);
+  R.push({n:fmtTpl(t("a2r5"),{i:iR}),
+    ok:dkey(effNow())===realKey&&issueNo()===iR&&codeFromSeed(dkey(effNow()))===codeFromSeed(realKey)});
+  dateOverride=saved;
+  return {R,realIssue:iR,realCode:codeFromSeed(realKey)};
+}
+/* ---- step 3 ---- */
+function acceptanceStep3(){
+  const R=[];const base="https://example.game/cipher/";
+  const a=applyResult(emptyStats(),true,3,"2026-12-01");
+  const b=applyResult(a,true,4,"2026-12-02");
+  R.push({n:fmtTpl(t("a3r1"),{s:b.streak,m:b.maxStreak}),ok:b.streak===2&&b.maxStreak===2&&b.played===2&&b.wins===2});
+  const c=applyResult(b,false,6,"2026-12-04");
+  R.push({n:fmtTpl(t("a3r2"),{s:c.streak,m:c.maxStreak}),ok:c.streak===0&&c.maxStreak===2&&c.played===3&&c.wins===2});
+  const tw=buildShareTextFor({status:"won",max:6,guesses:[{g:"EAEB",ex:4,pa:0}]},6,base,"uk").split("\n");
+  R.push({n:t("a3r3"),ok:tw[0]==="ШИФР #6 · 1/6"&&tw[1]==="🟩🟩🟩🟩"&&tw[2]===base&&tw.join("").indexOf("?")===-1});
+  const lossG=["AAAA","BBBB","CCCC","DDDD","EEEE","FFFF"].map(g=>({g,ex:0,pa:0}));
+  const tl=buildShareTextFor({status:"lost",max:6,guesses:lossG},6,base,"uk").split("\n");
+  R.push({n:t("a3r4"),ok:tl[0]==="ШИФР #6 · X/6"&&tl.length===8&&tl.slice(1,7).every(x=>x==="⬛⬛⬛⬛")});
+  const rate=Math.round(c.wins/c.played*100);
+  R.push({n:fmtTpl(t("a3r5"),{a:c.dist[2],b:c.dist[3],r:rate}),
+    ok:c.dist[2]===1&&c.dist[3]===1&&c.dist.reduce((x,y)=>x+y,0)===2&&rate===67});
+  return R;
+}
+/* ---- step 4: i18n coverage, help content, safe reset ---- */
+function acceptanceStep4(){
+  const R=[];const ku=Object.keys(STRINGS.uk),ke=Object.keys(STRINGS.en);
+  const parity=ku.slice().sort().join("|")===ke.slice().sort().join("|");
+  const filled=ku.every(k=>{const a=STRINGS.uk[k],b=STRINGS.en[k];
+    return Array.isArray(a)?(Array.isArray(b)&&a.length===b.length&&a.every(x=>typeof x==="string"&&x.length>0))
+      :(typeof a==="string"&&a.length>0&&typeof b==="string"&&b.length>0)});
+  R.push({n:fmtTpl(t("a4r1"),{n:ku.length}),ok:parity&&filled});
+  const w={status:"won",max:6,guesses:[{g:"EAEB",ex:4,pa:0}]};
+  const en=buildShareTextFor(w,6,"https://x/","en").split("\n")[0];
+  const uk=buildShareTextFor(w,6,"https://x/","uk").split("\n")[0];
+  const loss=buildShareTextFor({status:"lost",max:6,guesses:[]},6,"https://x/","en").split("\n")[0];
+  R.push({n:t("a4r2"),ok:en==="CIPHER #6 · 1/6"&&uk==="ШИФР #6 · 1/6"&&loss==="CIPHER #6 · X/6"});
+  R.push({n:t("a4r3"),ok:STRINGS.uk.copied!==STRINGS.en.copied&&STRINGS.uk.notFull!==STRINGS.en.notFull&&STRINGS.uk.win!==STRINGS.en.win});
+  const ex=feedback("ABCA","AABB");
+  R.push({n:t("a4r4"),ok:STRINGS.uk.rules.length===5&&STRINGS.en.rules.length===5&&ex.exact===1&&ex.partial===2&&STRINGS.uk.exampleWhy.length>20&&STRINGS.en.exampleWhy.length>20});
+  const keys=["cipher.stats","cipher.state.20261206","cipher.seen","other.app","theme"];
+  const del=resetKeys(keys);
+  R.push({n:t("a4r5"),ok:del.length===3&&del.every(k=>k.startsWith("cipher."))&&
+    keys.filter(k=>del.indexOf(k)===-1).join("|")==="other.app|theme"&&shouldShowHelp(null)===true&&shouldShowHelp(1)===false});
+  return R;
+}
+/* ---- compact panel ---- */
+let testsDetails=false;
+function renderTests(){
+  const RT=runTests(),A2=acceptanceStep2(),A3=acceptanceStep3(),A4=acceptanceStep4();
+  const p1=RT.filter(r=>r.ok).length,p2=A2.R.filter(r=>r.ok).length,p3=A3.filter(r=>r.ok).length,p4=A4.filter(r=>r.ok).length;
+  const all=p1===RT.length&&p2===A2.R.length&&p3===A3.length&&p4===A4.length;
+  const box=$("#tests");box.hidden=false;
+  const rowsHtml=R=>R.map(r=>`<div class="trow"><span>${r.n}</span><span class="${r.ok?"pass":"fail"}">${r.ok?"PASS":"FAIL"}</span></div>`).join("");
+  box.innerHTML=
+    `<div class="thead"><span class="tsum ${all?"ok":"bad"}">${all?t("allGreen"):"FAIL"} · ${p1}/${RT.length} · ${p2}/${A2.R.length} · ${p3}/${A3.length} · ${p4}/${A4.length}</span>`+
+    `<span><button id="tToggle" type="button">${t("details")} ${testsDetails?"▴":"▾"}</button> <button id="tClose" type="button">✕</button></span></div>`+
+    `<div id="tDetails" style="display:${testsDetails?"block":"none"}">`+
+      `<div class="trow" style="color:var(--ink);font-weight:700">${t("selfTestTitle")}</div>${rowsHtml(RT)}`+
+      `<div id="acc"><div class="asum ${p2===A2.R.length?"ok":"bad"}">${t("accTitle")}: ${p2}/${A2.R.length}</div>${rowsHtml(A2.R)}`+
+        `<div class="anote">${t("accNote1")}<br>${t("accToday")}: #${A2.realIssue} · ${A2.realCode}</div></div>`+
+      `<div id="acc3"><div class="asum ${p3===A3.length?"ok":"bad"}">${t("acc3Title")}: ${p3}/${A3.length}</div>${rowsHtml(A3)}`+
+        `<div class="anote">${t("acc3Note")}</div></div>`+
+      `<div id="acc4"><div class="asum ${p4===A4.length?"ok":"bad"}">${t("acc4Title")}: ${p4}/${A4.length}</div>${rowsHtml(A4)}`+
+        `<div class="anote">${t("acc4Note")}</div></div>`+
+      `<div class="tfoot">CIPHER-4 · vectors locked · v1.5.0 · ${new Date().toISOString()}</div>`+
+    `</div>`;
+  $("#tToggle").addEventListener("click",()=>{testsDetails=!testsDetails;renderTests()});
+  $("#tClose").addEventListener("click",()=>{box.hidden=true});
+}
+function toggleTests(){const box=$("#tests");if(box.hidden)renderTests();else box.hidden=true}
+
+/* ================= events & init ================= */
+function buildLetters(){
+  const box=$("#letters");box.innerHTML="";
+  for(const c of LET){const b=document.createElement("button");b.className="key";b.type="button";
+    b.dataset.k=c;b.textContent=c;b.style.setProperty("--c",SYM[c]);b.setAttribute("aria-label",c);box.appendChild(b)}
+}
+$("#kb").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b)return;
+  b.classList.add("pressed");setTimeout(()=>b.classList.remove("pressed"),120);press(b.dataset.k);
+});
+window.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();return}
+  if(modalOpen||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==="Backspace"){e.preventDefault();press("BACK");return}
+  if(e.code==="Enter"||e.code==="NumpadEnter"){press("ENTER");return}
+  const m=/^Key([A-F])$/.exec(e.code);if(m)press(m[1]);
+});
+$("#tabDaily").addEventListener("click",()=>{if(demo)return;if(mode!=="daily"){mode="daily";startDaily()}});
+$("#tabChallenge").addEventListener("click",()=>{if(demo)return;if(mode!=="challenge")startChallenge()});
+$("#tabTrain").addEventListener("click",()=>{if(demo)return;if(mode!=="training")startTraining()});
+$("#sndBtn").addEventListener("click",()=>{settings.sound=!settings.sound;saveSettings();renderSoundBtn();syncSettingsUI();if(settings.sound)sndKey()});
+$("#statsBtn").addEventListener("click",openStats);
+$("#helpBtn").addEventListener("click",()=>{fillHelp();openModal("#mHelp")});
+$("#helpPlay").addEventListener("click",()=>{closeModal();sndKey()});
+$("#setBtn").addEventListener("click",()=>{syncSettingsUI();openModal("#mSettings")});
+document.querySelectorAll(".modal").forEach(m=>{
+  m.addEventListener("click",e=>{if(e.target.classList.contains("scrim")||e.target.closest("[data-close]"))closeModal()});
+});
+$("#stShare").addEventListener("click",shareResult);
+$("#inviteBtn").addEventListener("click",inviteFriends);
+$("#installBtn").addEventListener("click",installGame);
+$("#setAnalytics").addEventListener("change",e=>{store.set("cipher.analyticsConsent",!!e.target.checked);if(e.target.checked)trackEvent("analytics_consent");toast(settings.lang==="en"?(e.target.checked?"Anonymous analytics enabled":"Analytics disabled"):(e.target.checked?"Анонімну аналітику ввімкнено":"Аналітику вимкнено"))});
+$("#setLang").addEventListener("change",e=>{settings.lang=e.target.value==="en"?"en":"uk";saveSettings();applyI18n();toast(t("copied")&&settings.lang==="en"?"Language: English":"Мова: українська")});
+$("#setDifficulty").addEventListener("change",e=>{settings.difficulty=["easy","normal","hardcore"].includes(e.target.value)?e.target.value:"normal";settings.hard=settings.difficulty==="hardcore";saveSettings();if(mode==="training"&&!demo)startTraining()});
+$("#setScan").addEventListener("change",e=>{settings.scan=e.target.checked;saveSettings();document.body.classList.toggle("no-scan",!settings.scan)});
+$("#setSound").addEventListener("change",e=>{settings.sound=e.target.checked;saveSettings();renderSoundBtn();if(settings.sound)sndKey()});
+$("#setHaptics").addEventListener("change",e=>{settings.haptics=e.target.checked;saveSettings();if(settings.haptics)haptic(15)});
+$("#selfTest").addEventListener("click",()=>{closeModal();testsDetails=true;renderTests()});
+$("#accBtn").addEventListener("click",()=>{closeModal();testsDetails=true;renderTests()});
+$("#demoBtn").addEventListener("click",startDemo);
+$("#resetBtn").addEventListener("click",()=>openModal("#mConfirm"));
+$("#confirmNo").addEventListener("click",closeModal);
+$("#confirmYes").addEventListener("click",()=>{
+  try{resetKeys(Object.keys(localStorage)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  Object.keys(mem).forEach(k=>delete mem[k]);
+  location.replace(location.pathname);
+});
+window.addEventListener("resize",fxResize);
+
+buildLetters();
+fxResize();
+syncSettingsUI();
+startDaily();
+trackEvent("daily_open");
+applyI18n();
+const TEST_RESULTS=runTests();
+if(TEST)renderTests();
+window.__CIPHER__={feedback,codeFromSeed,uniqueCodeFromSeed,challengeSpec,challengeValidGuess,challengeSecretFromSeed,restoreChallengeState,difficultyConfig,consistency,updateStreak,applyResult,buildShareTextFor,issueFor,fmtCountdown,scoreForResult,normalizeProfile,ACHIEVEMENTS,
+  restoreDailyState,createStore,normalizeStats,recordDailyResultIfNeeded,saveDaily,canInput,resetKeys,shouldShowHelp,STRINGS,acceptanceStep2,acceptanceStep3,acceptanceStep4,results:TEST_RESULTS};
+if(shouldShowHelp(store.get("cipher.seen"))){store.set("cipher.seen",1);setTimeout(()=>{fillHelp();openModal("#mHelp")},400)}
+</script>
+</body>
+</html>
